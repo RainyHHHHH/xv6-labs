@@ -23,6 +23,7 @@ xv6 的启动是一个从硬件到软件、从实模式到保护模式的接力�
 通过在启动关键节点插入自定义串口打印（Serial Port Output），成功捕获了系统从引导到就绪的完整生命周期。
 
 ### 运行截图
+<img width="692" height="655" alt="image" src="https://github.com/user-attachments/assets/cbfb14de-7ee0-4ace-8157-763bc821b954" />
 
 
 ### 输出日志说明
