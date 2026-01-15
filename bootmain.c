@@ -11,7 +11,16 @@
 #include "memlayout.h"
 
 #define SECTSIZE  512
-
+// ==========================================
+// 【新增】简易串口打印函数
+// ==========================================
+void
+printstr(char *s)
+{
+  while(*s)
+    outb(0x3F8, *s++);
+}
+// ==========================================
 void readseg(uchar*, uint, uint);
 
 void
@@ -22,6 +31,8 @@ bootmain(void)
   void (*entry)(void);
   uchar* pa;
 
+  printstr("[BOOT] enter bootmain\n");
+
   elf = (struct elfhdr*)0x10000;  // scratch space 0x10000 是一个临时内存地址。
 
   // Read 1st page off disk
@@ -31,6 +42,8 @@ bootmain(void)
   // 检查文件头部的Magic Number，确认这是否是一个合法的 ELF 可执行文件
   if(elf->magic != ELF_MAGIC)
     return;  // let bootasm.S handle error
+
+  printstr("[BOOT] elf header loaded\n");
 
   // Load each program segment (ignores ph flags).
   // 开始根据 ELF 头中的“程序头表” (Program Header Table) 加载内核段
@@ -45,6 +58,8 @@ bootmain(void)
     if(ph->memsz > ph->filesz)
       stosb(pa + ph->filesz, 0, ph->memsz - ph->filesz);
   }
+
+  printstr("[BOOT] kernel loaded\n");
 
   // Call the entry point from the ELF header.
   // Does not return!

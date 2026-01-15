@@ -43,6 +43,9 @@ _start = V2P_WO(entry)    # 计算 entry 的物理地址。此时还未开启分
 # Entering xv6 on boot processor, with paging off.
 .globl entry
 entry:
+  # ===========================================
+  # 【任务3 标记】: 内核执行入口
+  # ===========================================
   # Turn on page size extension for 4Mbyte pages
   # 开启页大小扩展 (PSE)。允许使用4MB的大页，而不是标准的4KB页。这样初始页表可以更小（只需要一个页目录项就能映射 4MB）。
   movl    %cr4, %eax
